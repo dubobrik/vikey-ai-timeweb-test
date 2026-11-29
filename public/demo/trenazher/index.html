@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Тренажёр к экзамену: демо</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#1c2233; --muted:#667089; --line:#e3e7f0;
+  --accent:#5b4ce0; --accent-ink:#fff; --ok:#1f9d63; --ok-bg:#e6f6ee; --bad:#d6453d; --bad-bg:#fdecea;
+  --shadow:0 6px 24px rgba(28,34,51,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#12151f; --card:#1b2030; --ink:#e8ebf3; --muted:#9aa3b8; --line:#2b3246;
+    --accent:#8b7ff0; --ok:#3fc386; --ok-bg:#16301f; --bad:#ef6b63; --bad-bg:#3a1c1b; --shadow:none}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+h1{font-size:26px;line-height:1.25;margin:0 0 8px}
+h2{font-size:20px;margin:0 0 16px;line-height:1.35}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.btn{appearance:none;border:0;border-radius:12px;padding:13px 20px;font:600 16px system-ui,sans-serif;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.modes{display:grid;gap:10px;margin:20px 0 4px}
+.mode{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer}
+.mode input{margin-top:4px;accent-color:var(--accent)}
+.mode:has(input:checked){border-color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.hint{font-size:14px;color:var(--muted);margin:-8px 0 14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:10px;cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){border-color:var(--accent)}
+.opt.ok,.opt.ok:has(input:checked){border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad,.opt.bad:has(input:checked){border-color:var(--bad);background:var(--bad-bg)}
+.locked .opt{cursor:default}
+.explain{border-left:4px solid var(--accent);padding:10px 14px;background:var(--bg);border-radius:0 10px 10px 0;margin-top:14px;font-size:15px}
+.verdict{font-weight:700;margin-top:14px}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.score{font-size:48px;font-weight:800;line-height:1;margin:8px 0}
+.pill{display:inline-block;padding:4px 12px;border-radius:99px;font-weight:700;font-size:14px}
+.pill.ok{background:var(--ok-bg);color:var(--ok)} .pill.bad{background:var(--bad-bg);color:var(--bad)}
+.err{border-top:1px solid var(--line);padding:14px 0}
+.err b{display:block;margin-bottom:6px}
+.err .you{color:var(--bad)} .err .right{color:var(--ok)}
+textarea{width:100%;min-height:160px;border:1.5px solid var(--line);border-radius:12px;padding:12px;font:14px/1.45 ui-monospace,Consolas,monospace;background:var(--bg);color:var(--ink)}
+details{margin-top:22px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+table.fmt{border-collapse:collapse;font-size:13px;margin:10px 0;width:100%;display:block;overflow-x:auto}
+table.fmt td,table.fmt th{border:1px solid var(--line);padding:5px 8px;text-align:left;white-space:nowrap}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:24px}
+.msg{font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="app"></div>
+  <p class="foot">Демо-версия тренажёра. Тема вопросов учебная, в рабочей версии здесь будет база вопросов вашего экзамена</p>
+</div>
+
+<script>
+// База вопросов. В рабочей версии загружается из таблицы (Excel / Google Таблицы)
+// type: one = один верный ответ, many = несколько верных
+let BANK = [
+  {q:"С какого символа начинается формула в ячейке Excel?", a:["#","=","$","&"], r:[1], e:"Формула всегда начинается со знака «=». Без него Excel считает введённое обычным текстом или числом"},
+  {q:"Что означает запись $A$1 в формуле?", a:["Ячейка с денежным форматом","Абсолютная ссылка: при копировании формулы адрес не меняется","Ссылка на другой лист","Ошибка в адресе ячейки"], r:[1], e:"Знак $ закрепляет столбец и строку. $A$1 при копировании остаётся $A$1, а A1 сдвигается вместе с формулой"},
+  {q:"Какая функция считает количество непустых ячеек в диапазоне?", a:["СЧЁТ","СУММ","СЧЁТЗ","СЧИТАТЬПУСТОТЫ"], r:[2], e:"СЧЁТЗ считает все непустые ячейки. СЧЁТ считает только ячейки с числами, СЧИТАТЬПУСТОТЫ наоборот считает пустые"},
+  {q:"Что вернёт формула =ОКРУГЛ(2,567;1)?", a:["2,5","2,57","3","2,6"], r:[3], e:"Второй аргумент 1 означает «один знак после запятой». 2,567 округляется до 2,6"},
+  {q:"Что означает ошибка #ДЕЛ/0! в ячейке?", a:["В формуле есть деление на ноль или на пустую ячейку","Ячейка слишком узкая для числа","Функция написана с опечаткой","Ссылка ведёт на удалённую ячейку"], r:[0], e:"#ДЕЛ/0! появляется при делении на 0 или на пустую ячейку. Узкая ячейка даёт ####, опечатка в функции даёт #ИМЯ?, удалённая ссылка даёт #ССЫЛКА!"},
+  {q:"Как перейти на новую строку внутри одной ячейки (Windows)?", a:["Enter","Shift + Enter","Alt + Enter","Ctrl + Tab"], r:[2], e:"Alt + Enter переносит текст на новую строку, оставаясь в той же ячейке. Простой Enter переводит курсор в ячейку ниже"},
+  {q:"Как называется ячейка на пересечении столбца C и строки 3?", a:["3C","C3","R3C","CC3"], r:[1], e:"Адрес ячейки пишется так: сначала буква столбца, потом номер строки. Столбец C, строка 3 = C3"},
+  {q:"Что покажет формула =ЕСЛИ(5>3;\"да\";\"нет\")?", a:["нет","да","ИСТИНА","Ошибку"], r:[1], e:"ЕСЛИ проверяет условие 5>3. Оно верно, поэтому функция возвращает второй аргумент: «да»"},
+  {q:"Какие функции помогают найти значение в таблице? Выберите все подходящие", a:["ВПР","ПРОСМОТРX","СРЗНАЧ","ПОИСКПОЗ"], r:[0,1,3], e:"ВПР, ПРОСМОТРX и ПОИСКПОЗ ищут значения. СРЗНАЧ считает среднее и к поиску не относится"},
+  {q:"Как сделать, чтобы шапка таблицы не уезжала при прокрутке вниз?", a:["Главная → Объединить ячейки","Вид → Закрепить области","Данные → Фильтр","Рецензирование → Защитить лист"], r:[1], e:"Вид → Закрепить области → Закрепить верхнюю строку. Шапка остаётся на экране, сколько бы строк вы ни прокручивали"}
+];
+const TITLE = "Основы Excel";
+const PASS = 0.7; // порог «сдал»
+
+const app = document.getElementById("app");
+let S = null; // состояние прохождения
+
+const shuffle = arr => { const a = arr.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const same = (x,y) => x.length===y.length && x.every(v=>y.includes(v));
+
+function home(msg){
+  app.innerHTML = `
+    <div class="badge">Демо · ${BANK.length} вопросов</div>
+    <h1>Тренажёр к экзамену: ${esc(TITLE)}</h1>
+    <p class="muted">Отвечайте на вопросы, тренажёр сам проверит ответы, покажет результат и разбор ошибок. Неверные вопросы можно прорешать ещё раз</p>
+    <div class="modes">
+      <label class="mode"><input type="radio" name="mode" value="learn" checked><span><b>Обучение</b><br><span class="muted">Правильный ответ и пояснение сразу после каждого вопроса</span></span></label>
+      <label class="mode"><input type="radio" name="mode" value="exam"><span><b>Как на экзамене</b><br><span class="muted">Без подсказок, результат и разбор в конце</span></span></label>
+    </div>
+    <div class="row"><button class="btn" id="go">Начать</button></div>
+    <details>
+      <summary>Загрузить свои вопросы из таблицы</summary>
+      <p class="muted" style="font-size:14px">Скопируйте строки из Excel или Google Таблиц и вставьте сюда. Столбцы по порядку:</p>
+      <table class="fmt"><tr><th>Вопрос</th><th>Вариант 1</th><th>Вариант 2</th><th>Вариант 3</th><th>Вариант 4</th><th>Верные (номера)</th><th>Пояснение</th></tr>
+      <tr><td>Столица Франции?</td><td>Лион</td><td>Париж</td><td>Ницца</td><td>Марсель</td><td>2</td><td>Париж - столица с 987 года</td></tr></table>
+      <p class="muted" style="font-size:14px">Несколько верных ответов пишите через запятую: 1,3. Вариантов может быть от 2 до 6</p>
+      <textarea id="paste" placeholder="Вставьте строки таблицы сюда"></textarea>
+      <div class="row"><button class="btn ghost" id="load">Загрузить вопросы</button></div>
+      <div class="msg" id="loadmsg">${msg||""}</div>
+    </details>`;
+  document.getElementById("go").onclick = () => start(BANK, document.querySelector("input[name=mode]:checked").value);
+  document.getElementById("load").onclick = loadTable;
+  if (msg) app.querySelector("details").open = true;
+}
+
+function loadTable(){
+  const raw = document.getElementById("paste").value.trim();
+  if (!raw) return;
+  const out = [], bad = [];
+  raw.split(/\r?\n/).forEach((line, i) => {
+    const c = line.split("\t").map(s => s.trim());
+    if (c.length < 4) { bad.push(i+1); return; }
+    // последние два столбца: номера верных и пояснение (пояснение может быть пустым)
+    let expl = "", rightCol;
+    if (/^[\d\s,;]+$/.test(c[c.length-1])) { rightCol = c[c.length-1]; c.pop(); }
+    else { expl = c.pop(); rightCol = c.pop(); }
+    const q = c.shift(), a = c.filter(Boolean);
+    const r = String(rightCol||"").split(/[,;\s]+/).filter(Boolean).map(n => parseInt(n,10)-1);
+    if (!q || a.length < 2 || !r.length || r.some(n => isNaN(n) || n<0 || n>=a.length)) { bad.push(i+1); return; }
+    out.push({q, a, r, e: expl});
+  });
+  if (!out.length) { document.getElementById("loadmsg").innerHTML = `<span style="color:var(--bad)">Не получилось прочитать строки. Проверьте порядок столбцов</span>`; return; }
+  BANK = out;
+  home(`<span style="color:var(--ok)">Загружено вопросов: ${out.length}</span>` + (bad.length ? `<br><span style="color:var(--bad)">Пропущены строки: ${bad.join(", ")}</span>` : ""));
+}
+
+function start(list, mode){
+  S = { mode, items: shuffle(list).map(x => { const idx = shuffle(x.a.map((_,i)=>i)); return { src:x, order:idx }; }), i:0, answers:[] };
+  ask();
+}
+
+function ask(){
+  const it = S.items[S.i], x = it.src, many = x.r.length > 1, n = S.items.length;
+  app.innerHTML = `
+    <div class="top"><span>Вопрос ${S.i+1} из ${n}</span><span>${S.mode==="exam"?"Как на экзамене":"Обучение"}</span></div>
+    <div class="bar"><i style="width:${S.i/n*100}%"></i></div>
+    <h2>${esc(x.q)}</h2>
+    ${many ? `<p class="hint">Несколько верных ответов</p>` : ""}
+    <div id="opts">${it.order.map(k => `<label class="opt" data-k="${k}"><input type="${many?"checkbox":"radio"}" name="o" value="${k}"><span>${esc(x.a[k])}</span></label>`).join("")}</div>
+    <div id="fb"></div>
+    <div class="row"><button class="btn" id="next" disabled>${S.mode==="exam" && S.i===n-1 ? "Завершить" : "Ответить"}</button></div>`;
+  const next = document.getElementById("next");
+  app.querySelectorAll("input[name=o]").forEach(el => el.onchange = () => next.disabled = !app.querySelector("input[name=o]:checked"));
+  next.onclick = () => {
+    const pick = [...app.querySelectorAll("input[name=o]:checked")].map(el => +el.value);
+    const ok = same(pick, x.r);
+    S.answers[S.i] = { pick, ok };
+    if (S.mode === "exam") return advance();
+    // режим обучения: подсветка и пояснение
+    document.getElementById("opts").classList.add("locked");
+    app.querySelectorAll(".opt").forEach(l => { const k = +l.dataset.k; l.querySelector("input").disabled = true;
+      if (x.r.includes(k)) l.classList.add("ok"); else if (pick.includes(k)) l.classList.add("bad"); });
+    document.getElementById("fb").innerHTML = `<div class="verdict ${ok?"ok":"bad"}">${ok?"Верно":"Неверно"}</div>` + (x.e ? `<div class="explain">${esc(x.e)}</div>` : "");
+    next.textContent = S.i === n-1 ? "Показать результат" : "Следующий вопрос";
+    next.onclick = advance;
+  };
+}
+
+function advance(){ S.i++; S.i < S.items.length ? ask() : result(); }
+
+function result(){
+  const n = S.items.length, good = S.answers.filter(a => a.ok).length, pass = good/n >= PASS;
+  const wrong = S.items.map((it,i) => ({it, a:S.answers[i]})).filter(z => !z.a.ok);
+  app.innerHTML = `
+    <div class="badge">Результат</div>
+    <div class="score">${good} из ${n}</div>
+    <p><span class="pill ${pass?"ok":"bad"}">${pass?"Сдано":"Не сдано"}</span> <span class="muted">· ${Math.round(good/n*100)}%, порог ${Math.round(PASS*100)}%</span></p>
+    ${wrong.length ? `<h2 style="margin-top:22px">Разбор ошибок</h2>` + wrong.map(z => {
+        const x = z.it.src;
+        return `<div class="err"><b>${esc(x.q)}</b>
+          <div class="you">Ваш ответ: ${esc(z.a.pick.map(k=>x.a[k]).join(", "))}</div>
+          <div class="right">Верно: ${esc(x.r.map(k=>x.a[k]).join(", "))}</div>
+          ${x.e ? `<div class="explain">${esc(x.e)}</div>` : ""}</div>`; }).join("") : `<p>Ни одной ошибки, отлично</p>`}
+    <div class="row">
+      ${wrong.length ? `<button class="btn" id="redo">Прорешать ошибки (${wrong.length})</button>` : ""}
+      <button class="btn ghost" id="again">Пройти заново</button>
+      <button class="btn ghost" id="home">На главную</button>
+    </div>`;
+  const redo = document.getElementById("redo");
+  if (redo) redo.onclick = () => start(wrong.map(z => z.it.src), S.mode);
+  document.getElementById("again").onclick = () => start(BANK, S.mode);
+  document.getElementById("home").onclick = () => home();
+}
+
+home();
+</script>
+</body>
+</html>
