@@ -20,6 +20,8 @@ import { Route as CaseCifrovoyAvatarRouteImport } from './routes/case-cifrovoy-a
 import { Route as CaseSaytChastnogoSpecialistaRouteImport } from './routes/case-sayt-chastnogo-specialista'
 import { Route as CaseSaytGostevyeDomikiRouteImport } from './routes/case-sayt-gostevye-domiki'
 import { Route as CaseSaytLichnogoBrendaRouteImport } from './routes/case-sayt-lichnogo-brenda'
+import { Route as CaseSaytPartneraSetevoyKompaniiRouteImport } from './routes/case-sayt-partnera-setevoy-kompanii'
+import { Route as CaseSaytPermanentnogoMakiyazhaRouteImport } from './routes/case-sayt-permanentnogo-makiyazha'
 import { Route as IiAgentyDlyaBiznesaRouteImport } from './routes/ii-agenty-dlya-biznesa'
 import { Route as IiAssistentDlyaBiznesaRouteImport } from './routes/ii-assistent-dlya-biznesa'
 import { Route as PrivacyRouteImport } from './routes/privacy'
@@ -88,6 +90,18 @@ const CaseSaytLichnogoBrendaRoute = CaseSaytLichnogoBrendaRouteImport.update({
   path: '/case-sayt-lichnogo-brenda',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseSaytPartneraSetevoyKompaniiRoute =
+  CaseSaytPartneraSetevoyKompaniiRouteImport.update({
+    id: '/case-sayt-partnera-setevoy-kompanii',
+    path: '/case-sayt-partnera-setevoy-kompanii',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CaseSaytPermanentnogoMakiyazhaRoute =
+  CaseSaytPermanentnogoMakiyazhaRouteImport.update({
+    id: '/case-sayt-permanentnogo-makiyazha',
+    path: '/case-sayt-permanentnogo-makiyazha',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const IiAgentyDlyaBiznesaRoute = IiAgentyDlyaBiznesaRouteImport.update({
   id: '/ii-agenty-dlya-biznesa',
   path: '/ii-agenty-dlya-biznesa',
@@ -158,6 +172,8 @@ export interface FileRoutesByFullPath {
   '/case-sayt-chastnogo-specialista': typeof CaseSaytChastnogoSpecialistaRoute
   '/case-sayt-gostevye-domiki': typeof CaseSaytGostevyeDomikiRoute
   '/case-sayt-lichnogo-brenda': typeof CaseSaytLichnogoBrendaRoute
+  '/case-sayt-partnera-setevoy-kompanii': typeof CaseSaytPartneraSetevoyKompaniiRoute
+  '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
   '/privacy': typeof PrivacyRoute
@@ -182,6 +198,8 @@ export interface FileRoutesByTo {
   '/case-sayt-chastnogo-specialista': typeof CaseSaytChastnogoSpecialistaRoute
   '/case-sayt-gostevye-domiki': typeof CaseSaytGostevyeDomikiRoute
   '/case-sayt-lichnogo-brenda': typeof CaseSaytLichnogoBrendaRoute
+  '/case-sayt-partnera-setevoy-kompanii': typeof CaseSaytPartneraSetevoyKompaniiRoute
+  '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
   '/privacy': typeof PrivacyRoute
@@ -207,6 +225,8 @@ export interface FileRoutesById {
   '/case-sayt-chastnogo-specialista': typeof CaseSaytChastnogoSpecialistaRoute
   '/case-sayt-gostevye-domiki': typeof CaseSaytGostevyeDomikiRoute
   '/case-sayt-lichnogo-brenda': typeof CaseSaytLichnogoBrendaRoute
+  '/case-sayt-partnera-setevoy-kompanii': typeof CaseSaytPartneraSetevoyKompaniiRoute
+  '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
   '/privacy': typeof PrivacyRoute
@@ -233,6 +253,8 @@ export interface FileRouteTypes {
     | '/case-sayt-chastnogo-specialista'
     | '/case-sayt-gostevye-domiki'
     | '/case-sayt-lichnogo-brenda'
+    | '/case-sayt-partnera-setevoy-kompanii'
+    | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
     | '/privacy'
@@ -257,6 +279,8 @@ export interface FileRouteTypes {
     | '/case-sayt-chastnogo-specialista'
     | '/case-sayt-gostevye-domiki'
     | '/case-sayt-lichnogo-brenda'
+    | '/case-sayt-partnera-setevoy-kompanii'
+    | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
     | '/privacy'
@@ -281,6 +305,8 @@ export interface FileRouteTypes {
     | '/case-sayt-chastnogo-specialista'
     | '/case-sayt-gostevye-domiki'
     | '/case-sayt-lichnogo-brenda'
+    | '/case-sayt-partnera-setevoy-kompanii'
+    | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
     | '/privacy'
@@ -306,6 +332,8 @@ export interface RootRouteChildren {
   CaseSaytChastnogoSpecialistaRoute: typeof CaseSaytChastnogoSpecialistaRoute
   CaseSaytGostevyeDomikiRoute: typeof CaseSaytGostevyeDomikiRoute
   CaseSaytLichnogoBrendaRoute: typeof CaseSaytLichnogoBrendaRoute
+  CaseSaytPartneraSetevoyKompaniiRoute: typeof CaseSaytPartneraSetevoyKompaniiRoute
+  CaseSaytPermanentnogoMakiyazhaRoute: typeof CaseSaytPermanentnogoMakiyazhaRoute
   IiAgentyDlyaBiznesaRoute: typeof IiAgentyDlyaBiznesaRoute
   IiAssistentDlyaBiznesaRoute: typeof IiAssistentDlyaBiznesaRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -396,6 +424,20 @@ declare module '@tanstack/react-router' {
       path: '/case-sayt-lichnogo-brenda'
       fullPath: '/case-sayt-lichnogo-brenda'
       preLoaderRoute: typeof CaseSaytLichnogoBrendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-sayt-partnera-setevoy-kompanii': {
+      id: '/case-sayt-partnera-setevoy-kompanii'
+      path: '/case-sayt-partnera-setevoy-kompanii'
+      fullPath: '/case-sayt-partnera-setevoy-kompanii'
+      preLoaderRoute: typeof CaseSaytPartneraSetevoyKompaniiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/case-sayt-permanentnogo-makiyazha': {
+      id: '/case-sayt-permanentnogo-makiyazha'
+      path: '/case-sayt-permanentnogo-makiyazha'
+      fullPath: '/case-sayt-permanentnogo-makiyazha'
+      preLoaderRoute: typeof CaseSaytPermanentnogoMakiyazhaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ii-agenty-dlya-biznesa': {
@@ -490,6 +532,8 @@ const rootRouteChildren: RootRouteChildren = {
   CaseSaytChastnogoSpecialistaRoute: CaseSaytChastnogoSpecialistaRoute,
   CaseSaytGostevyeDomikiRoute: CaseSaytGostevyeDomikiRoute,
   CaseSaytLichnogoBrendaRoute: CaseSaytLichnogoBrendaRoute,
+  CaseSaytPartneraSetevoyKompaniiRoute: CaseSaytPartneraSetevoyKompaniiRoute,
+  CaseSaytPermanentnogoMakiyazhaRoute: CaseSaytPermanentnogoMakiyazhaRoute,
   IiAgentyDlyaBiznesaRoute: IiAgentyDlyaBiznesaRoute,
   IiAssistentDlyaBiznesaRoute: IiAssistentDlyaBiznesaRoute,
   PrivacyRoute: PrivacyRoute,
