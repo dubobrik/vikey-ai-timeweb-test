@@ -621,7 +621,6 @@ function Home() {
       <Services />
       <Portfolio />
       <Cartoons />
-      <AdVideos />
       <Process />
       <Vibe />
       <Calculator />
@@ -1081,43 +1080,6 @@ function Portfolio() {
           <div key={p.title} className={p.bullets ? "sm:col-span-2" : undefined}>
             <PortfolioCard p={p} i={i} />
           </div>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
-const adVideos: PortfolioItem[] = [
-  {
-    title: "Рекламный ролик духов «Специи, бергамот, лайм»",
-    tag: "AI-видео / Реклама / Reels и маркетплейс",
-    desc: "Из обычного флакона-образца получился флакон дорогих духов с медным колпачком и знаком на стекле. Ролик на 17 секунд: луч света по стеклу, всплеск лайма, облачко аромата и финальный кадр с нотами.",
-    image: "/assets/reklama-dukhi-specii-bergamot-laym.webp",
-    video: "/assets/reklama-dukhi-specii-bergamot-laym.mp4",
-    bullets: [
-      "по фото образца нарисовала 3 варианта флакона и 4 знака на выбор",
-      "заменила шарик на распылитель и этикетку на гравировку прямо на стекле",
-      "сделала 5 стартовых кадров с одним и тем же флаконом",
-      "оживила кадры в AI-видео и убрала брак по кадрам",
-      "смонтировала ролик под музыку со склейками на удары",
-      "собрала две версии: 9:16 для Reels и 3:4 для маркетплейса",
-    ],
-    result: "готовый рекламный ролик флакона без съёмки, студии и фотографа.",
-  } as PortfolioItem,
-];
-
-function AdVideos() {
-  return (
-    <Section id="reklama" eyebrow="Реклама" title="Рекламные ролики">
-      <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
-        Рекламные AI-ролики для товаров: от образца до готового видео для Reels и карточки на маркетплейсе.
-      </p>
-      <p className="mt-3 text-center">
-        <a href="/reklamnye-roliki/" className="inline-flex min-h-11 items-center font-semibold text-neon">Как я делаю рекламные ролики →</a>
-      </p>
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {adVideos.map((p, i) => (
-          <PortfolioCard key={p.title} p={p} i={i} />
         ))}
       </div>
     </Section>
