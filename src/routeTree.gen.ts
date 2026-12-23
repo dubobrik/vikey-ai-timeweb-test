@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiKreativyDlyaBiznesaRouteImport } from './routes/ai-kreativy-dlya-biznesa'
+import { Route as ReklamnyeRolikiRouteImport } from './routes/reklamnye-roliki'
 import { Route as AiVideoDlyaBiznesaRouteImport } from './routes/ai-video-dlya-biznesa'
 import { Route as AvtomatizaciyaBiznesaAiRouteImport } from './routes/avtomatizaciya-biznesa-ai'
 import { Route as CaseAiTelegramBotRouteImport } from './routes/case-ai-telegram-bot'
@@ -42,6 +43,11 @@ const IndexRoute = IndexRouteImport.update({
 const AiKreativyDlyaBiznesaRoute = AiKreativyDlyaBiznesaRouteImport.update({
   id: '/ai-kreativy-dlya-biznesa',
   path: '/ai-kreativy-dlya-biznesa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReklamnyeRolikiRoute = ReklamnyeRolikiRouteImport.update({
+  id: '/reklamnye-roliki',
+  path: '/reklamnye-roliki',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiVideoDlyaBiznesaRoute = AiVideoDlyaBiznesaRouteImport.update({
@@ -163,6 +169,7 @@ const GaidyVnedrenieIiVBiznesRoute = GaidyVnedrenieIiVBiznesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -244,6 +253,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-kreativy-dlya-biznesa'
+    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ai-kreativy-dlya-biznesa'
+    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai-kreativy-dlya-biznesa'
+    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -323,6 +335,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiKreativyDlyaBiznesaRoute: typeof AiKreativyDlyaBiznesaRoute
+  ReklamnyeRolikiRoute: typeof ReklamnyeRolikiRoute
   AiVideoDlyaBiznesaRoute: typeof AiVideoDlyaBiznesaRoute
   AvtomatizaciyaBiznesaAiRoute: typeof AvtomatizaciyaBiznesaAiRoute
   CaseAiTelegramBotRoute: typeof CaseAiTelegramBotRoute
@@ -361,6 +374,13 @@ declare module '@tanstack/react-router' {
       path: '/ai-kreativy-dlya-biznesa'
       fullPath: '/ai-kreativy-dlya-biznesa'
       preLoaderRoute: typeof AiKreativyDlyaBiznesaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reklamnye-roliki': {
+      id: '/reklamnye-roliki'
+      path: '/reklamnye-roliki'
+      fullPath: '/reklamnye-roliki'
+      preLoaderRoute: typeof ReklamnyeRolikiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-video-dlya-biznesa': {
@@ -523,6 +543,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiKreativyDlyaBiznesaRoute: AiKreativyDlyaBiznesaRoute,
+  ReklamnyeRolikiRoute: ReklamnyeRolikiRoute,
   AiVideoDlyaBiznesaRoute: AiVideoDlyaBiznesaRoute,
   AvtomatizaciyaBiznesaAiRoute: AvtomatizaciyaBiznesaAiRoute,
   CaseAiTelegramBotRoute: CaseAiTelegramBotRoute,

@@ -9,6 +9,7 @@
 - [Telegram-боты для бизнеса](https://chelovek-neiroset.ru/telegram-boty-dlya-biznesa/): заявки, запись клиентов, оплаты, уведомления
 - [Сайты для бизнеса](https://chelovek-neiroset.ru/sayty-dlya-biznesa/): структура, мобильная версия, SEO-подготовка
 - [AI-видео для бизнеса](https://chelovek-neiroset.ru/ai-video-dlya-biznesa/)
+- [Рекламные ролики с помощью нейросети](https://chelovek-neiroset.ru/reklamnye-roliki/): ролик по фото товара для Reels, сайта и карточки товара на Wildberries и Ozon, пример: ролик духов из обычного флакона
 - [AI-креативы для бизнеса](https://chelovek-neiroset.ru/ai-kreativy-dlya-biznesa/)
 - [Упаковка проекта](https://chelovek-neiroset.ru/upakovka-proekta/)
 

@@ -58,7 +58,7 @@ const nav = [
   { href: "#services", label: "Услуги" },
   { href: "#portfolio", label: "Портфолио" },
   { href: "#multiki", label: "Мультики" },
-  { href: "#reklama", label: "Реклама" },
+  { href: "/reklamnye-roliki/", label: "Реклама" },
   { href: "#process", label: "Работа" },
   { href: "#vibe", label: "Vibe Coding" },
   { href: "#calc", label: "Калькулятор" },
@@ -70,6 +70,7 @@ const services: { title: string; desc: string; icon: string; href?: string }[] =
   { title: "Telegram-боты для бизнеса", desc: "Боты для заявок, записи, оплат, уведомлений и рабочих сценариев. AI можно подключить, если он действительно нужен.", icon: "◆", href: "/telegram-boty-dlya-biznesa/" },
   { title: "Сайты для бизнеса", desc: "Сайты и лендинги под задачу бизнеса: структура, мобильная адаптация, визуальная упаковка и SEO-подготовка.", icon: "▲", href: "/sayty-dlya-biznesa/" },
   { title: "AI-креативы и визуальный контент", desc: "AI-изображения для рекламы, сайтов, соцсетей, презентаций и проектов — под конкретную задачу и визуальный стиль.", icon: "✳", href: "/ai-kreativy-dlya-biznesa/" },
+  { title: "Рекламные ролики для товаров", desc: "Рекламный ролик по фото товара с помощью нейросети: для Reels, сайта и карточки товара на маркетплейсе.", icon: "▶", href: "/reklamnye-roliki/" },
   { title: "AI-видео и цифровые аватары", desc: "Создаю AI-видео, визуальные сцены и цифровых аватаров для рекламы, соцсетей, презентаций и контента.", icon: "●", href: "/ai-video-dlya-biznesa/" },
   { title: "ИИ-ассистенты для бизнеса", desc: "ИИ-помощники и консультанты для сайта и рабочих задач: база знаний, ответы клиентам и сценарии под ваш бизнес.", icon: "✦", href: "/ii-assistent-dlya-biznesa/" },
   { title: "Автоматизация бизнеса с AI", desc: "Связываю сервисы и убираю повторяющиеся ручные действия: заявки, CRM, данные, уведомления и AI-сценарии.", icon: "◈", href: "/avtomatizaciya-biznesa-ai/" },
@@ -1110,6 +1111,9 @@ function AdVideos() {
     <Section id="reklama" eyebrow="Реклама" title="Рекламные ролики">
       <p className="mx-auto max-w-2xl text-sm text-muted-foreground sm:text-base">
         Рекламные AI-ролики для товаров: от образца до готового видео для Reels и карточки на маркетплейсе.
+      </p>
+      <p className="mt-3 text-center">
+        <a href="/reklamnye-roliki/" className="inline-flex min-h-11 items-center font-semibold text-neon">Как я делаю рекламные ролики →</a>
       </p>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {adVideos.map((p, i) => (
