@@ -2,9 +2,10 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 
 // Предзапись на контент-завод мультиков, формат VIP индивидуально (решение Виктории 24.12.2026).
-// Пока страница пробная: noindex, нет в sitemap и меню. Перед запуском: LEADS_URL + index,follow + sitemap.
+// Открыта 24.12.2026: запись через Telegram. Форма LeadForm появится сама, когда в LEADS_URL будет адрес приёма заявок.
 // Хранить заявки только в базе на территории РФ (152-ФЗ).
-const LEADS_URL = "";
+const LEADS_URL: string = "";
+const TG_ZAPIS = "https://t.me/Vikey_shel?text=" + encodeURIComponent("Здравствуйте! Хочу записаться на контент-завод. Чем занимаюсь: ");
 
 const PAGE_URL = "https://chelovek-neiroset.ru/kontent-zavod/";
 const PAGE_TITLE = "Контент-завод: от идеи до готового мультика в соцсетях | Vikey AI";
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/kontent-zavod")({
     meta: [
       { title: PAGE_TITLE },
       { name: "description", content: PAGE_DESC },
-      { name: "robots", content: "noindex,nofollow" },
+      { name: "robots", content: "index,follow" },
       { property: "og:title", content: PAGE_TITLE },
       { property: "og:description", content: PAGE_DESC },
       { property: "og:url", content: PAGE_URL },
@@ -155,6 +156,18 @@ function LeadForm() {
   );
 }
 
+function TelegramSignup() {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      <p className="leading-relaxed">Нажмите кнопку, откроется переписка со мной. Начало сообщения уже написано, допишите, чем занимаетесь, и отправьте.</p>
+      <a href={TG_ZAPIS} target="_blank" rel="noopener noreferrer" className="mt-5 flex min-h-12 w-full items-center justify-center rounded-lg bg-gradient-primary px-5 py-3 font-semibold text-primary-foreground">
+        Записаться в Telegram
+      </a>
+      <p className="mt-4 text-sm text-muted-foreground">Предзапись бесплатная. Цену назову лично, когда пойму вашу задачу.</p>
+    </div>
+  );
+}
+
 function FactoryPage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
@@ -245,10 +258,10 @@ function FactoryPage() {
             <div>
               <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">Предзапись</h2>
               <p className="mt-4 leading-relaxed text-muted-foreground">
-                Работаю с каждым индивидуально, поэтому беру людей по очереди. Оставьте имя и контакт, я напишу вам сама.
+                Работаю с каждым индивидуально, поэтому беру людей по очереди. {LEADS_URL ? "Оставьте имя и контакт, я напишу вам сама." : "Напишите мне, и я расскажу, как всё устроено и когда подойдёт ваша очередь."}
               </p>
             </div>
-            <LeadForm />
+            {LEADS_URL ? <LeadForm /> : <TelegramSignup />}
           </div>
         </section>
 
@@ -266,6 +279,7 @@ function FactoryPage() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2 px-4 py-8 text-sm text-muted-foreground sm:px-6">
           <a href="/">На главную Vikey AI</a>
+          <a href="/gaidy/ii-kontent-zavod/">Что такое ИИ контент-завод</a>
           <a href="/privacy/">Политика обработки данных</a>
         </div>
       </footer>

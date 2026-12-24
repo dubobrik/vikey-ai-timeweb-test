@@ -282,6 +282,7 @@ function GuideKontentZavod() {
           <h2 className={h2}>Когда идей много, а до роликов не доходят руки</h2>
           <Cta href={TG_DM} label="Написать мне в Telegram">
             <p className="leading-relaxed">Напишите мне в Telegram пару строк: чем занимаетесь и какие ролики хотите. Я посмотрю и скажу, нужен ли вам контент-завод или пока хватит одного ролика (бывает и так)</p>
+            <p className="mt-3 text-sm text-muted-foreground">Как я его настраиваю и что он делает: <a href="/kontent-zavod/" className={a}>страница контент-завода</a></p>
           </Cta>
         </article>
       </main>
