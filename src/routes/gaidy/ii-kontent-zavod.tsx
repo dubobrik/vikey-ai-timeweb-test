@@ -90,8 +90,8 @@ export const Route = createFileRoute("/gaidy/ii-kontent-zavod")({
 const p = "mt-4 leading-relaxed text-muted-foreground";
 const h2 = "mt-14 text-2xl font-bold sm:text-3xl";
 const a = "font-semibold text-neon underline-offset-4 transition hover:underline";
-const th = "border border-border bg-card px-3 py-2 text-left font-semibold";
-const td = "border border-border px-3 py-2 align-top text-muted-foreground";
+const th = "border border-border bg-card px-2 py-2 text-left sm:px-3 font-semibold";
+const td = "border border-border px-2 py-2 align-top sm:px-3 text-muted-foreground";
 
 function Code({ children }: { children: string }) {
   return (
@@ -104,7 +104,7 @@ function Code({ children }: { children: string }) {
 function Table({ head, rows }: { head: string[]; rows: (string | React.ReactNode)[][] }) {
   return (
     <div className="mt-5 overflow-x-auto">
-      <table className="w-full min-w-[520px] border-collapse text-sm">
+      <table className="w-full border-collapse text-[13px] sm:text-sm">
         <thead>
           <tr>{head.map((h) => <th key={h} className={th}>{h}</th>)}</tr>
         </thead>
@@ -240,7 +240,7 @@ function GuideKontentZavod() {
           </ul>
 
           <h2 id="voprosy" className={h2}>Вопросы продавцу до оплаты</h2>
-          <p className={p}>Скопируйте и отправьте тому, кто предлагает вам завод. Подойдёт и для меня )</p>
+          <p className={p}>Скопируйте и отправьте тому, кто предлагает вам завод. Подойдёт и для меня&nbsp;)</p>
           <Code>{`Здравствуйте! Прежде чем решить, хочу уточнить:
 1. Покажите ролик, который система сделала. Что в нём человек делал руками?
 2. Какие шаги после настройки остаются мне?
