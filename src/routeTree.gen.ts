@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AiKreativyDlyaBiznesaRouteImport } from './routes/ai-kreativy-dlya-biznesa'
-import { Route as ReklamnyeRolikiRouteImport } from './routes/reklamnye-roliki'
 import { Route as AiVideoDlyaBiznesaRouteImport } from './routes/ai-video-dlya-biznesa'
 import { Route as AvtomatizaciyaBiznesaAiRouteImport } from './routes/avtomatizaciya-biznesa-ai'
 import { Route as CaseAiTelegramBotRouteImport } from './routes/case-ai-telegram-bot'
@@ -25,7 +24,9 @@ import { Route as CaseSaytPartneraSetevoyKompaniiRouteImport } from './routes/ca
 import { Route as CaseSaytPermanentnogoMakiyazhaRouteImport } from './routes/case-sayt-permanentnogo-makiyazha'
 import { Route as IiAgentyDlyaBiznesaRouteImport } from './routes/ii-agenty-dlya-biznesa'
 import { Route as IiAssistentDlyaBiznesaRouteImport } from './routes/ii-assistent-dlya-biznesa'
+import { Route as KontentZavodRouteImport } from './routes/kontent-zavod'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ReklamnyeRolikiRouteImport } from './routes/reklamnye-roliki'
 import { Route as SaytyDlyaBiznesaRouteImport } from './routes/sayty-dlya-biznesa'
 import { Route as TelegramBotyDlyaBiznesaRouteImport } from './routes/telegram-boty-dlya-biznesa'
 import { Route as UpakovkaProektaRouteImport } from './routes/upakovka-proekta'
@@ -43,11 +44,6 @@ const IndexRoute = IndexRouteImport.update({
 const AiKreativyDlyaBiznesaRoute = AiKreativyDlyaBiznesaRouteImport.update({
   id: '/ai-kreativy-dlya-biznesa',
   path: '/ai-kreativy-dlya-biznesa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ReklamnyeRolikiRoute = ReklamnyeRolikiRouteImport.update({
-  id: '/reklamnye-roliki',
-  path: '/reklamnye-roliki',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiVideoDlyaBiznesaRoute = AiVideoDlyaBiznesaRouteImport.update({
@@ -118,9 +114,19 @@ const IiAssistentDlyaBiznesaRoute = IiAssistentDlyaBiznesaRouteImport.update({
   path: '/ii-assistent-dlya-biznesa',
   getParentRoute: () => rootRouteImport,
 } as any)
+const KontentZavodRoute = KontentZavodRouteImport.update({
+  id: '/kontent-zavod',
+  path: '/kontent-zavod',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReklamnyeRolikiRoute = ReklamnyeRolikiRouteImport.update({
+  id: '/reklamnye-roliki',
+  path: '/reklamnye-roliki',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SaytyDlyaBiznesaRoute = SaytyDlyaBiznesaRouteImport.update({
@@ -169,7 +175,6 @@ const GaidyVnedrenieIiVBiznesRoute = GaidyVnedrenieIiVBiznesRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
-  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -183,7 +188,9 @@ export interface FileRoutesByFullPath {
   '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
+  '/kontent-zavod': typeof KontentZavodRoute
   '/privacy': typeof PrivacyRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/sayty-dlya-biznesa': typeof SaytyDlyaBiznesaRoute
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
@@ -196,7 +203,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
-  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -210,7 +216,9 @@ export interface FileRoutesByTo {
   '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
+  '/kontent-zavod': typeof KontentZavodRoute
   '/privacy': typeof PrivacyRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/sayty-dlya-biznesa': typeof SaytyDlyaBiznesaRoute
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
@@ -224,7 +232,6 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ai-kreativy-dlya-biznesa': typeof AiKreativyDlyaBiznesaRoute
-  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/ai-video-dlya-biznesa': typeof AiVideoDlyaBiznesaRoute
   '/avtomatizaciya-biznesa-ai': typeof AvtomatizaciyaBiznesaAiRoute
   '/case-ai-telegram-bot': typeof CaseAiTelegramBotRoute
@@ -238,7 +245,9 @@ export interface FileRoutesById {
   '/case-sayt-permanentnogo-makiyazha': typeof CaseSaytPermanentnogoMakiyazhaRoute
   '/ii-agenty-dlya-biznesa': typeof IiAgentyDlyaBiznesaRoute
   '/ii-assistent-dlya-biznesa': typeof IiAssistentDlyaBiznesaRoute
+  '/kontent-zavod': typeof KontentZavodRoute
   '/privacy': typeof PrivacyRoute
+  '/reklamnye-roliki': typeof ReklamnyeRolikiRoute
   '/sayty-dlya-biznesa': typeof SaytyDlyaBiznesaRoute
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
@@ -253,7 +262,6 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/ai-kreativy-dlya-biznesa'
-    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -267,7 +275,9 @@ export interface FileRouteTypes {
     | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
+    | '/kontent-zavod'
     | '/privacy'
+    | '/reklamnye-roliki'
     | '/sayty-dlya-biznesa'
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
@@ -280,7 +290,6 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/ai-kreativy-dlya-biznesa'
-    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -294,7 +303,9 @@ export interface FileRouteTypes {
     | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
+    | '/kontent-zavod'
     | '/privacy'
+    | '/reklamnye-roliki'
     | '/sayty-dlya-biznesa'
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
@@ -307,7 +318,6 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/ai-kreativy-dlya-biznesa'
-    | '/reklamnye-roliki'
     | '/ai-video-dlya-biznesa'
     | '/avtomatizaciya-biznesa-ai'
     | '/case-ai-telegram-bot'
@@ -321,7 +331,9 @@ export interface FileRouteTypes {
     | '/case-sayt-permanentnogo-makiyazha'
     | '/ii-agenty-dlya-biznesa'
     | '/ii-assistent-dlya-biznesa'
+    | '/kontent-zavod'
     | '/privacy'
+    | '/reklamnye-roliki'
     | '/sayty-dlya-biznesa'
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
@@ -335,7 +347,6 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AiKreativyDlyaBiznesaRoute: typeof AiKreativyDlyaBiznesaRoute
-  ReklamnyeRolikiRoute: typeof ReklamnyeRolikiRoute
   AiVideoDlyaBiznesaRoute: typeof AiVideoDlyaBiznesaRoute
   AvtomatizaciyaBiznesaAiRoute: typeof AvtomatizaciyaBiznesaAiRoute
   CaseAiTelegramBotRoute: typeof CaseAiTelegramBotRoute
@@ -349,7 +360,9 @@ export interface RootRouteChildren {
   CaseSaytPermanentnogoMakiyazhaRoute: typeof CaseSaytPermanentnogoMakiyazhaRoute
   IiAgentyDlyaBiznesaRoute: typeof IiAgentyDlyaBiznesaRoute
   IiAssistentDlyaBiznesaRoute: typeof IiAssistentDlyaBiznesaRoute
+  KontentZavodRoute: typeof KontentZavodRoute
   PrivacyRoute: typeof PrivacyRoute
+  ReklamnyeRolikiRoute: typeof ReklamnyeRolikiRoute
   SaytyDlyaBiznesaRoute: typeof SaytyDlyaBiznesaRoute
   TelegramBotyDlyaBiznesaRoute: typeof TelegramBotyDlyaBiznesaRoute
   UpakovkaProektaRoute: typeof UpakovkaProektaRoute
@@ -374,13 +387,6 @@ declare module '@tanstack/react-router' {
       path: '/ai-kreativy-dlya-biznesa'
       fullPath: '/ai-kreativy-dlya-biznesa'
       preLoaderRoute: typeof AiKreativyDlyaBiznesaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/reklamnye-roliki': {
-      id: '/reklamnye-roliki'
-      path: '/reklamnye-roliki'
-      fullPath: '/reklamnye-roliki'
-      preLoaderRoute: typeof ReklamnyeRolikiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-video-dlya-biznesa': {
@@ -474,11 +480,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IiAssistentDlyaBiznesaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/kontent-zavod': {
+      id: '/kontent-zavod'
+      path: '/kontent-zavod'
+      fullPath: '/kontent-zavod'
+      preLoaderRoute: typeof KontentZavodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reklamnye-roliki': {
+      id: '/reklamnye-roliki'
+      path: '/reklamnye-roliki'
+      fullPath: '/reklamnye-roliki'
+      preLoaderRoute: typeof ReklamnyeRolikiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sayty-dlya-biznesa': {
@@ -543,7 +563,6 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AiKreativyDlyaBiznesaRoute: AiKreativyDlyaBiznesaRoute,
-  ReklamnyeRolikiRoute: ReklamnyeRolikiRoute,
   AiVideoDlyaBiznesaRoute: AiVideoDlyaBiznesaRoute,
   AvtomatizaciyaBiznesaAiRoute: AvtomatizaciyaBiznesaAiRoute,
   CaseAiTelegramBotRoute: CaseAiTelegramBotRoute,
@@ -557,7 +576,9 @@ const rootRouteChildren: RootRouteChildren = {
   CaseSaytPermanentnogoMakiyazhaRoute: CaseSaytPermanentnogoMakiyazhaRoute,
   IiAgentyDlyaBiznesaRoute: IiAgentyDlyaBiznesaRoute,
   IiAssistentDlyaBiznesaRoute: IiAssistentDlyaBiznesaRoute,
+  KontentZavodRoute: KontentZavodRoute,
   PrivacyRoute: PrivacyRoute,
+  ReklamnyeRolikiRoute: ReklamnyeRolikiRoute,
   SaytyDlyaBiznesaRoute: SaytyDlyaBiznesaRoute,
   TelegramBotyDlyaBiznesaRoute: TelegramBotyDlyaBiznesaRoute,
   UpakovkaProektaRoute: UpakovkaProektaRoute,
