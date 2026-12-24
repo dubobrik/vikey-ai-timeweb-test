@@ -32,6 +32,7 @@ import { Route as TelegramBotyDlyaBiznesaRouteImport } from './routes/telegram-b
 import { Route as UpakovkaProektaRouteImport } from './routes/upakovka-proekta'
 import { Route as GaidyIndexRouteImport } from './routes/gaidy/index'
 import { Route as GaidyIiDlyaBuhgalteriiRouteImport } from './routes/gaidy/ii-dlya-buhgalterii'
+import { Route as GaidyIiKontentZavodRouteImport } from './routes/gaidy/ii-kontent-zavod'
 import { Route as GaidyNeyrosetDlyaDogovorovRouteImport } from './routes/gaidy/neyroset-dlya-dogovorov'
 import { Route as GaidyOpenjarvisNaWindowsRouteImport } from './routes/gaidy/openjarvis-na-windows'
 import { Route as GaidyVnedrenieIiVBiznesRouteImport } from './routes/gaidy/vnedrenie-ii-v-biznes'
@@ -154,6 +155,11 @@ const GaidyIiDlyaBuhgalteriiRoute = GaidyIiDlyaBuhgalteriiRouteImport.update({
   path: '/gaidy/ii-dlya-buhgalterii',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GaidyIiKontentZavodRoute = GaidyIiKontentZavodRouteImport.update({
+  id: '/gaidy/ii-kontent-zavod',
+  path: '/gaidy/ii-kontent-zavod',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GaidyNeyrosetDlyaDogovorovRoute =
   GaidyNeyrosetDlyaDogovorovRouteImport.update({
     id: '/gaidy/neyroset-dlya-dogovorov',
@@ -195,6 +201,7 @@ export interface FileRoutesByFullPath {
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
+  '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
   '/gaidy/vnedrenie-ii-v-biznes': typeof GaidyVnedrenieIiVBiznesRoute
@@ -223,6 +230,7 @@ export interface FileRoutesByTo {
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
+  '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
   '/gaidy/vnedrenie-ii-v-biznes': typeof GaidyVnedrenieIiVBiznesRoute
@@ -252,6 +260,7 @@ export interface FileRoutesById {
   '/telegram-boty-dlya-biznesa': typeof TelegramBotyDlyaBiznesaRoute
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
+  '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
   '/gaidy/vnedrenie-ii-v-biznes': typeof GaidyVnedrenieIiVBiznesRoute
@@ -282,6 +291,7 @@ export interface FileRouteTypes {
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
+    | '/gaidy/ii-kontent-zavod'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
     | '/gaidy/vnedrenie-ii-v-biznes'
@@ -310,6 +320,7 @@ export interface FileRouteTypes {
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
+    | '/gaidy/ii-kontent-zavod'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
     | '/gaidy/vnedrenie-ii-v-biznes'
@@ -338,6 +349,7 @@ export interface FileRouteTypes {
     | '/telegram-boty-dlya-biznesa'
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
+    | '/gaidy/ii-kontent-zavod'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
     | '/gaidy/vnedrenie-ii-v-biznes'
@@ -367,6 +379,7 @@ export interface RootRouteChildren {
   TelegramBotyDlyaBiznesaRoute: typeof TelegramBotyDlyaBiznesaRoute
   UpakovkaProektaRoute: typeof UpakovkaProektaRoute
   GaidyIiDlyaBuhgalteriiRoute: typeof GaidyIiDlyaBuhgalteriiRoute
+  GaidyIiKontentZavodRoute: typeof GaidyIiKontentZavodRoute
   GaidyNeyrosetDlyaDogovorovRoute: typeof GaidyNeyrosetDlyaDogovorovRoute
   GaidyOpenjarvisNaWindowsRoute: typeof GaidyOpenjarvisNaWindowsRoute
   GaidyVnedrenieIiVBiznesRoute: typeof GaidyVnedrenieIiVBiznesRoute
@@ -536,6 +549,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaidyIiDlyaBuhgalteriiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gaidy/ii-kontent-zavod': {
+      id: '/gaidy/ii-kontent-zavod'
+      path: '/gaidy/ii-kontent-zavod'
+      fullPath: '/gaidy/ii-kontent-zavod'
+      preLoaderRoute: typeof GaidyIiKontentZavodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gaidy/neyroset-dlya-dogovorov': {
       id: '/gaidy/neyroset-dlya-dogovorov'
       path: '/gaidy/neyroset-dlya-dogovorov'
@@ -583,6 +603,7 @@ const rootRouteChildren: RootRouteChildren = {
   TelegramBotyDlyaBiznesaRoute: TelegramBotyDlyaBiznesaRoute,
   UpakovkaProektaRoute: UpakovkaProektaRoute,
   GaidyIiDlyaBuhgalteriiRoute: GaidyIiDlyaBuhgalteriiRoute,
+  GaidyIiKontentZavodRoute: GaidyIiKontentZavodRoute,
   GaidyNeyrosetDlyaDogovorovRoute: GaidyNeyrosetDlyaDogovorovRoute,
   GaidyOpenjarvisNaWindowsRoute: GaidyOpenjarvisNaWindowsRoute,
   GaidyVnedrenieIiVBiznesRoute: GaidyVnedrenieIiVBiznesRoute,
