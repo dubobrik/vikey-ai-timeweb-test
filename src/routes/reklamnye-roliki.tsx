@@ -3,10 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 // Запросы Вордстата (Россия, 20.11-19.12.2026): seo/reklamnye-roliki/wordstat-2312.md
 // title: «создание рекламного ролика» 7 014 · H1: «рекламный ролик нейросеть» 572
 // description: «видео для карточки товара» 739 · FAQ: «заказать рекламный ролик» 388, «рекламные ролики духов» 125
+// 24.12: «видео для косметики» 2 031, «рекламный ролик косметики» 288 (seo/reklamnye-roliki/wordstat-kosmetika-2412.md)
 const PAGE_URL = "https://chelovek-neiroset.ru/reklamnye-roliki/";
 const PAGE_TITLE = "Создание рекламного ролика с помощью ИИ на заказ | Vikey AI";
 const PAGE_DESC =
-  "Создание рекламных роликов с помощью нейросети: видео для карточки товара на Wildberries и Ozon, для Reels и сайта без съёмки и студии. Пример: ролик духов из обычного флакона.";
+  "Создание рекламных роликов с помощью нейросети: видео для карточки товара на Wildberries и Ozon, для Reels и сайта без съёмки и студии. Примеры: ролик духов и видео для косметики.";
 const OG_IMAGE = "https://chelovek-neiroset.ru/assets/reklama-dukhi-specii-bergamot-laym.webp";
 const VIDEO = "/assets/reklama-dukhi-specii-bergamot-laym.mp4";
 const POSTER = "/assets/reklama-dukhi-specii-bergamot-laym.webp";
@@ -31,6 +32,23 @@ export const Route = createFileRoute("/reklamnye-roliki")({
   }),
   component: AdVideosPage,
 });
+
+const cosmeticVideos: { src: string; poster: string; title: string; text: string; label: string }[] = [
+  {
+    src: "/assets/reklama-kosmetika-5-shagov.mp4",
+    poster: "/assets/reklama-kosmetika-5-shagov.webp",
+    title: "Вариант 1. Пять шагов ухода",
+    text: "Каждое средство набора по порядку нанесения: название, действие и как наносить. Флаконы вырезаны с фото и поставлены на чистый фон, в конце продавец с набором в руках. 28 секунд.",
+    label: "Рекламный ролик набора косметики: пять шагов ухода по порядку",
+  },
+  {
+    src: "/assets/reklama-kosmetika-nanesenie.mp4",
+    poster: "/assets/reklama-kosmetika-nanesenie.webp",
+    title: "Вариант 2. Как наносить",
+    text: "Девушка наносит средства по шагам, в фокусе флакон и этикетка, а не лицо. Кадры нарисованы и оживлены в AI-видео, в конце продавец с набором. 25 секунд.",
+    label: "Рекламный ролик косметики: девушка наносит средства набора по шагам",
+  },
+];
 
 const caseSteps: [string, string][] = [
   ["Образец", "Обычный флакон-шарик на 50 мл, 4 фото на телефон. Толстое стекло и тяжёлое дно уже выглядели дорого, их оставили."],
@@ -154,6 +172,38 @@ function AdVideosPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section id="kosmetika" className="border-t border-border">
+          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+            <h2 className="max-w-4xl text-2xl font-bold sm:text-3xl md:text-4xl">Рекламный ролик косметики: 2 варианта для набора ухода</h2>
+            <p className="mt-6 max-w-4xl leading-relaxed text-muted-foreground">
+              Задача: показать дорожный набор корейской косметики из 5 средств и объяснить, в каком порядке их наносить. Были фото набора на телефон и снимки с сайта производителя. Сделала два видео для косметики под Reels и VK Клипы, без цены, только о том, как работает набор.
+            </p>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              {cosmeticVideos.map((v) => (
+                <figure key={v.src} className="rounded-2xl border border-border bg-card p-4">
+                  <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-xl bg-black">
+                    <video
+                      src={v.src}
+                      poster={v.poster}
+                      controls
+                      playsInline
+                      preload="none"
+                      width={720}
+                      height={1280}
+                      className="block h-auto w-full"
+                      aria-label={v.label}
+                    />
+                  </div>
+                  <figcaption className="mt-4">
+                    <div className="font-semibold">{v.title}</div>
+                    <p className="mt-2 text-sm text-muted-foreground">{v.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </section>
 
