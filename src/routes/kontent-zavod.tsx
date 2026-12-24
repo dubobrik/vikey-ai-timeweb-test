@@ -58,11 +58,18 @@ const noIdea: [string, string][] = [
   ["Делает вашу историю", "Берёт ход ролика, а героев, место и слова придумывает новые, под ваше дело"],
 ];
 
+// Три ролика прямо на странице, просьба Виктории 24.12.2026
+const videos: { src: string; poster?: string; w: number; h: number; tag: string; title: string; text: string }[] = [
+  { src: "reklama-dukhi-specii-bergamot-laym", poster: "rolik-dukhi-oblozhka", w: 720, h: 1280, tag: "Реклама товара", title: "Духи «Специи, бергамот, лайм»", text: "Короткий ролик для карточки товара и соцсетей" },
+  { src: "rolik-torty", w: 540, h: 960, tag: "Мультик для бизнеса", title: "«Торты»", text: "Марина начинает печь на заказ и чуть не теряет клиентов" },
+  { src: "rolik-obeshchanie", w: 540, h: 960, tag: "Мультик-история", title: "«Обещание»", text: "Двое друзей спасли друг друга на войне и встретились через много лет" },
+];
+
 const works: [string, string, string][] = [
-  ["«Торты»", "/assets/business-rescuer-torty.webp", "https://vk.ru/clip867298362_456239072"],
   ["«Аптека в метель»", "/assets/cartoon-apteka-v-metel.webp", "https://vk.ru/clip867298362_456239086"],
   ["«Ревнивый помощник»", "/assets/cartoon-revnivyy-pomoshnik.webp", "https://vk.ru/clip867298362_456239084"],
   ["«Куранты»", "/assets/cartoon-kuranty.webp", "https://vk.ru/clip867298362_456239075"],
+  ["«Два мандарина»", "/assets/cartoon-dva-mandarina.webp", "https://vk.ru/clip867298362_456239081"],
 ];
 
 const faqs: [string, string][] = [
@@ -194,6 +201,21 @@ function FactoryPage() {
           </div>
         </section>
 
+        <Section title="Посмотрите, какие ролики получаются">
+          <ul className="grid gap-8 sm:grid-cols-3 sm:gap-5">
+            {videos.map((v) => (
+              <li key={v.src} className="mx-auto w-full max-w-[320px]">
+                <div className="overflow-hidden rounded-2xl border border-border bg-black shadow-card">
+                  <video src={`/assets/${v.src}.mp4`} poster={`/assets/${v.poster ?? v.src}.webp`} controls playsInline preload="none" width={v.w} height={v.h} className="block aspect-[9/16] h-auto w-full" aria-label={`${v.tag}: ${v.title}`} />
+                </div>
+                <p className="mt-4 text-sm font-semibold text-neon">{v.tag}</p>
+                <h3 className="mt-1 text-lg font-semibold">{v.title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section title="Что система делает за вас">
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {does.map(([t, d]) => (
@@ -242,7 +264,7 @@ function FactoryPage() {
           </ol>
         </Section>
 
-        <Section title="Мои мультики">
+        <Section title="Ещё мои мультики">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {works.map(([t, img, href]) => (
               <a key={t} href={href} target="_blank" rel="noopener noreferrer" className="overflow-hidden rounded-2xl border border-border bg-card">
