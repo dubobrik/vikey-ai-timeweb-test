@@ -207,6 +207,37 @@ function AdVideosPage() {
           </div>
         </section>
 
+        <section id="konfety" className="border-t border-border">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="min-w-0">
+              <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">Рекламный ролик конфет: сюжет «Три часа дня»</h2>
+              <p className="mt-6 leading-relaxed text-muted-foreground">
+                Задача: показать вкус колы через историю, а не через список свойств. Героиня скучает в сером офисе, вместо булочки берёт конфеты без сахара, и вокруг взлетает кола со льдом, а офис превращается в летнюю вечеринку.
+              </p>
+              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+                <li>Коробочка перенесена с фото на телефон, фон с фото не использован.</li>
+                <li>6 сцен с одной героиней: сначала кадры, потом AI-видео по каждому.</li>
+                <li>В начале тихо и тикают часы, музыка вступает на взрыве колы.</li>
+                <li>19 секунд, вертикальный формат для Reels и VK Клипов.</li>
+              </ul>
+              <p className="mt-6 text-xs text-muted-foreground">Собственная творческая работа студии, не заказ производителя.</p>
+            </div>
+            <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-2xl border border-border bg-black shadow-card">
+              <video
+                src="/assets/reklama-konfety-kola.mp4"
+                poster="/assets/reklama-konfety-kola.webp"
+                controls
+                playsInline
+                preload="none"
+                width={720}
+                height={1280}
+                className="block h-auto w-full"
+                aria-label="Рекламный ролик конфет со вкусом колы, сделанный с помощью нейросети"
+              />
+            </div>
+          </div>
+        </section>
+
         <Section title="Видео для карточки товара на Wildberries и Ozon">
           <p className="max-w-4xl leading-relaxed text-muted-foreground">
             Тот же ролик собираю в формате 3:4 для карточки товара и в вертикальном 9:16 для Reels и VK Клипов. Видео в карточке показывает товар в движении: свет на упаковке, как работает распылитель или крышка, какой товар в руке.
