@@ -33,6 +33,7 @@ import { Route as UpakovkaProektaRouteImport } from './routes/upakovka-proekta'
 import { Route as GaidyIndexRouteImport } from './routes/gaidy/index'
 import { Route as GaidyIiDlyaBuhgalteriiRouteImport } from './routes/gaidy/ii-dlya-buhgalterii'
 import { Route as GaidyIiKontentZavodRouteImport } from './routes/gaidy/ii-kontent-zavod'
+import { Route as GaidyKogoZamenyaetKontentZavodRouteImport } from './routes/gaidy/kogo-zamenyaet-kontent-zavod'
 import { Route as GaidyMultikSPomoshchyuNeyrosetiRouteImport } from './routes/gaidy/multik-s-pomoshchyu-neyroseti'
 import { Route as GaidyNeyrosetDlyaDogovorovRouteImport } from './routes/gaidy/neyroset-dlya-dogovorov'
 import { Route as GaidyOpenjarvisNaWindowsRouteImport } from './routes/gaidy/openjarvis-na-windows'
@@ -162,6 +163,12 @@ const GaidyIiKontentZavodRoute = GaidyIiKontentZavodRouteImport.update({
   path: '/gaidy/ii-kontent-zavod',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GaidyKogoZamenyaetKontentZavodRoute =
+  GaidyKogoZamenyaetKontentZavodRouteImport.update({
+    id: '/gaidy/kogo-zamenyaet-kontent-zavod',
+    path: '/gaidy/kogo-zamenyaet-kontent-zavod',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GaidyMultikSPomoshchyuNeyrosetiRoute =
   GaidyMultikSPomoshchyuNeyrosetiRouteImport.update({
     id: '/gaidy/multik-s-pomoshchyu-neyroseti',
@@ -216,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
+  '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
@@ -247,6 +255,7 @@ export interface FileRoutesByTo {
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
+  '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
@@ -279,6 +288,7 @@ export interface FileRoutesById {
   '/upakovka-proekta': typeof UpakovkaProektaRoute
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
+  '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
   '/gaidy/openjarvis-na-windows': typeof GaidyOpenjarvisNaWindowsRoute
@@ -312,6 +322,7 @@ export interface FileRouteTypes {
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
+    | '/gaidy/kogo-zamenyaet-kontent-zavod'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
@@ -343,6 +354,7 @@ export interface FileRouteTypes {
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
+    | '/gaidy/kogo-zamenyaet-kontent-zavod'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
@@ -374,6 +386,7 @@ export interface FileRouteTypes {
     | '/upakovka-proekta'
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
+    | '/gaidy/kogo-zamenyaet-kontent-zavod'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
     | '/gaidy/openjarvis-na-windows'
@@ -406,6 +419,7 @@ export interface RootRouteChildren {
   UpakovkaProektaRoute: typeof UpakovkaProektaRoute
   GaidyIiDlyaBuhgalteriiRoute: typeof GaidyIiDlyaBuhgalteriiRoute
   GaidyIiKontentZavodRoute: typeof GaidyIiKontentZavodRoute
+  GaidyKogoZamenyaetKontentZavodRoute: typeof GaidyKogoZamenyaetKontentZavodRoute
   GaidyMultikSPomoshchyuNeyrosetiRoute: typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   GaidyNeyrosetDlyaDogovorovRoute: typeof GaidyNeyrosetDlyaDogovorovRoute
   GaidyOpenjarvisNaWindowsRoute: typeof GaidyOpenjarvisNaWindowsRoute
@@ -584,6 +598,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaidyIiKontentZavodRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gaidy/kogo-zamenyaet-kontent-zavod': {
+      id: '/gaidy/kogo-zamenyaet-kontent-zavod'
+      path: '/gaidy/kogo-zamenyaet-kontent-zavod'
+      fullPath: '/gaidy/kogo-zamenyaet-kontent-zavod'
+      preLoaderRoute: typeof GaidyKogoZamenyaetKontentZavodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gaidy/multik-s-pomoshchyu-neyroseti': {
       id: '/gaidy/multik-s-pomoshchyu-neyroseti'
       path: '/gaidy/multik-s-pomoshchyu-neyroseti'
@@ -646,6 +667,7 @@ const rootRouteChildren: RootRouteChildren = {
   UpakovkaProektaRoute: UpakovkaProektaRoute,
   GaidyIiDlyaBuhgalteriiRoute: GaidyIiDlyaBuhgalteriiRoute,
   GaidyIiKontentZavodRoute: GaidyIiKontentZavodRoute,
+  GaidyKogoZamenyaetKontentZavodRoute: GaidyKogoZamenyaetKontentZavodRoute,
   GaidyMultikSPomoshchyuNeyrosetiRoute: GaidyMultikSPomoshchyuNeyrosetiRoute,
   GaidyNeyrosetDlyaDogovorovRoute: GaidyNeyrosetDlyaDogovorovRoute,
   GaidyOpenjarvisNaWindowsRoute: GaidyOpenjarvisNaWindowsRoute,
