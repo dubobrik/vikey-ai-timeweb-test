@@ -199,8 +199,16 @@ function GuideKontentZavodMarketpleysy() {
             ]}
           />
           <figure className="mt-8">
-            <img src="/assets/reklama-dukhi-specii-bergamot-laym.webp" alt="Предметный кадр флакона духов на тёплом камне с лаймом и специями" width={1280} height={720} loading="lazy" className="w-full rounded-2xl border border-border" />
-            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Предметный кадр для карточки и видеообложки, собранный из обычного фото флакона</figcaption>
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/assets/reklama-dukhi-specii-bergamot-laym.webp"
+              className="w-full rounded-2xl border border-border bg-card"
+            >
+              <source src="/assets/reklama-dukhi-specii-bergamot-laym.mp4" type="video/mp4" />
+            </video>
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Мини-видео из одного фото флакона духов: пример ролика для видеообложки WB/Ozon и Reels</figcaption>
           </figure>
           <p className={p}>Если хотите посмотреть, как короткий рекламный ролик собирается из обычного фото флакона духов, загляните на страницу <a href="/reklamnye-roliki/" className={a}>рекламные ролики с помощью нейросети</a>. А общий принцип работы всей системы от идеи до выкладки разобран в гайде <a href="/gaidy/ii-kontent-zavod/" className={a}>что такое ИИ контент-завод</a></p>
 
@@ -226,8 +234,16 @@ function GuideKontentZavodMarketpleysy() {
             ]}
           />
           <figure className="mt-8">
-            <img src="/assets/reklama-kosmetika-5-shagov.webp" alt="Пример слайда с набором косметики и понятным заголовком для карточки товара" width={720} height={1280} loading="lazy" className="mx-auto w-full max-w-sm rounded-2xl border border-border" />
-            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Пример подачи набора косметики: крупный товар и один ясный вопрос вместо перегруза текста</figcaption>
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/assets/reklama-kosmetika-5-shagov.webp"
+              className="mx-auto w-full max-w-sm rounded-2xl border border-border bg-card"
+            >
+              <source src="/assets/reklama-kosmetika-5-shagov.mp4" type="video/mp4" />
+            </video>
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Мини-видео набора косметики: крупный товар и один ясный вопрос вместо перегруза текста</figcaption>
           </figure>
           <p className={p}>Если пока не понимаете, какие роли вообще бывают в системе помимо карточек и видео, посмотрите разбор на примере другой ниши - <a href="/gaidy/kogo-zamenyaet-kontent-zavod/" className={a}>10 ролей контент-завода</a></p>
 

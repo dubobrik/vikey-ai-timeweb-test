@@ -205,6 +205,18 @@ function GuideKontentZavodRoles() {
             <img src="/assets/digital-double.webp" alt="Пример цифрового двойника для регулярных роликов без съёмок" width={1280} height={720} loading="lazy" className="w-full rounded-2xl border border-border" />
             <figcaption className="mt-2 text-center text-xs text-muted-foreground">Роль «Продюсер героя и озвучки»: цифровой персонаж может регулярно снимать ролики без камеры</figcaption>
           </figure>
+          <figure className="mt-8">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster="/assets/reklama-kosmetika-nanesenie.webp"
+              className="mx-auto w-full max-w-sm rounded-2xl border border-border bg-card"
+            >
+              <source src="/assets/reklama-kosmetika-nanesenie.mp4" type="video/mp4" />
+            </video>
+            <figcaption className="mt-2 text-center text-xs text-muted-foreground">Пример мини-видео для бьюти: ролик нанесения косметики без аренды студии</figcaption>
+          </figure>
           <p className={p}>Получается небольшая редакция для продвижения салона красоты и частной практики, только без десяти отдельных зарплат и долгих планёрок. Как устроена работа такой системы целиком от идеи до публикации, я разобрала в гайде <a href="/gaidy/ii-kontent-zavod/" className={a}>что такое ИИ контент-завод</a></p>
 
           <h2 className={h2}>Где система ошибается и почему человек нужен всегда</h2>
