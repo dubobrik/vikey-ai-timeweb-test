@@ -34,6 +34,7 @@ import { Route as GaidyIndexRouteImport } from './routes/gaidy/index'
 import { Route as GaidyIiDlyaBuhgalteriiRouteImport } from './routes/gaidy/ii-dlya-buhgalterii'
 import { Route as GaidyIiKontentZavodRouteImport } from './routes/gaidy/ii-kontent-zavod'
 import { Route as GaidyKogoZamenyaetKontentZavodRouteImport } from './routes/gaidy/kogo-zamenyaet-kontent-zavod'
+import { Route as GaidyKontentZavodDlyaAgentstvRouteImport } from './routes/gaidy/kontent-zavod-dlya-agentstv'
 import { Route as GaidyKontentZavodDlyaMarketpleysovRouteImport } from './routes/gaidy/kontent-zavod-dlya-marketpleysov'
 import { Route as GaidyMultikSPomoshchyuNeyrosetiRouteImport } from './routes/gaidy/multik-s-pomoshchyu-neyroseti'
 import { Route as GaidyNeyrosetDlyaDogovorovRouteImport } from './routes/gaidy/neyroset-dlya-dogovorov'
@@ -170,6 +171,12 @@ const GaidyKogoZamenyaetKontentZavodRoute =
     path: '/gaidy/kogo-zamenyaet-kontent-zavod',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GaidyKontentZavodDlyaAgentstvRoute =
+  GaidyKontentZavodDlyaAgentstvRouteImport.update({
+    id: '/gaidy/kontent-zavod-dlya-agentstv',
+    path: '/gaidy/kontent-zavod-dlya-agentstv',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const GaidyKontentZavodDlyaMarketpleysovRoute =
   GaidyKontentZavodDlyaMarketpleysovRouteImport.update({
     id: '/gaidy/kontent-zavod-dlya-marketpleysov',
@@ -231,6 +238,7 @@ export interface FileRoutesByFullPath {
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
+  '/gaidy/kontent-zavod-dlya-agentstv': typeof GaidyKontentZavodDlyaAgentstvRoute
   '/gaidy/kontent-zavod-dlya-marketpleysov': typeof GaidyKontentZavodDlyaMarketpleysovRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
@@ -264,6 +272,7 @@ export interface FileRoutesByTo {
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
+  '/gaidy/kontent-zavod-dlya-agentstv': typeof GaidyKontentZavodDlyaAgentstvRoute
   '/gaidy/kontent-zavod-dlya-marketpleysov': typeof GaidyKontentZavodDlyaMarketpleysovRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
@@ -298,6 +307,7 @@ export interface FileRoutesById {
   '/gaidy/ii-dlya-buhgalterii': typeof GaidyIiDlyaBuhgalteriiRoute
   '/gaidy/ii-kontent-zavod': typeof GaidyIiKontentZavodRoute
   '/gaidy/kogo-zamenyaet-kontent-zavod': typeof GaidyKogoZamenyaetKontentZavodRoute
+  '/gaidy/kontent-zavod-dlya-agentstv': typeof GaidyKontentZavodDlyaAgentstvRoute
   '/gaidy/kontent-zavod-dlya-marketpleysov': typeof GaidyKontentZavodDlyaMarketpleysovRoute
   '/gaidy/multik-s-pomoshchyu-neyroseti': typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   '/gaidy/neyroset-dlya-dogovorov': typeof GaidyNeyrosetDlyaDogovorovRoute
@@ -333,6 +343,7 @@ export interface FileRouteTypes {
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
     | '/gaidy/kogo-zamenyaet-kontent-zavod'
+    | '/gaidy/kontent-zavod-dlya-agentstv'
     | '/gaidy/kontent-zavod-dlya-marketpleysov'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
@@ -366,6 +377,7 @@ export interface FileRouteTypes {
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
     | '/gaidy/kogo-zamenyaet-kontent-zavod'
+    | '/gaidy/kontent-zavod-dlya-agentstv'
     | '/gaidy/kontent-zavod-dlya-marketpleysov'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
@@ -399,6 +411,7 @@ export interface FileRouteTypes {
     | '/gaidy/ii-dlya-buhgalterii'
     | '/gaidy/ii-kontent-zavod'
     | '/gaidy/kogo-zamenyaet-kontent-zavod'
+    | '/gaidy/kontent-zavod-dlya-agentstv'
     | '/gaidy/kontent-zavod-dlya-marketpleysov'
     | '/gaidy/multik-s-pomoshchyu-neyroseti'
     | '/gaidy/neyroset-dlya-dogovorov'
@@ -433,6 +446,7 @@ export interface RootRouteChildren {
   GaidyIiDlyaBuhgalteriiRoute: typeof GaidyIiDlyaBuhgalteriiRoute
   GaidyIiKontentZavodRoute: typeof GaidyIiKontentZavodRoute
   GaidyKogoZamenyaetKontentZavodRoute: typeof GaidyKogoZamenyaetKontentZavodRoute
+  GaidyKontentZavodDlyaAgentstvRoute: typeof GaidyKontentZavodDlyaAgentstvRoute
   GaidyKontentZavodDlyaMarketpleysovRoute: typeof GaidyKontentZavodDlyaMarketpleysovRoute
   GaidyMultikSPomoshchyuNeyrosetiRoute: typeof GaidyMultikSPomoshchyuNeyrosetiRoute
   GaidyNeyrosetDlyaDogovorovRoute: typeof GaidyNeyrosetDlyaDogovorovRoute
@@ -619,6 +633,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GaidyKogoZamenyaetKontentZavodRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gaidy/kontent-zavod-dlya-agentstv': {
+      id: '/gaidy/kontent-zavod-dlya-agentstv'
+      path: '/gaidy/kontent-zavod-dlya-agentstv'
+      fullPath: '/gaidy/kontent-zavod-dlya-agentstv'
+      preLoaderRoute: typeof GaidyKontentZavodDlyaAgentstvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/gaidy/kontent-zavod-dlya-marketpleysov': {
       id: '/gaidy/kontent-zavod-dlya-marketpleysov'
       path: '/gaidy/kontent-zavod-dlya-marketpleysov'
@@ -689,6 +710,7 @@ const rootRouteChildren: RootRouteChildren = {
   GaidyIiDlyaBuhgalteriiRoute: GaidyIiDlyaBuhgalteriiRoute,
   GaidyIiKontentZavodRoute: GaidyIiKontentZavodRoute,
   GaidyKogoZamenyaetKontentZavodRoute: GaidyKogoZamenyaetKontentZavodRoute,
+  GaidyKontentZavodDlyaAgentstvRoute: GaidyKontentZavodDlyaAgentstvRoute,
   GaidyKontentZavodDlyaMarketpleysovRoute:
     GaidyKontentZavodDlyaMarketpleysovRoute,
   GaidyMultikSPomoshchyuNeyrosetiRoute: GaidyMultikSPomoshchyuNeyrosetiRoute,
